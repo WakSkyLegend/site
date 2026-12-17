@@ -1,0 +1,26 @@
+/* Page « Site en maintenance » : bouton Discord et réseaux avec leurs logos officiels. */
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.center__box { max-width: 560px; }
+.center__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.btn--discord svg { fill: currentColor; stroke: none; }
+.nets__title { margin-top: 10px; font-weight: 700; }
+.nets { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap;
+  justify-content: center; gap: 12px; }
+.net { display: grid; justify-items: center; gap: 6px; width: 84px; padding: 12px 6px;
+  border-radius: 16px; border: 1px solid var(--line); background: rgb(30 22 20 / 0.8);
+  color: var(--text, #fff); text-decoration: none; font-size: 14px; font-weight: 700;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; }
+.net svg { width: 30px; height: 30px; fill: var(--brand); }
+.net:hover, .net:focus-visible { transform: translateY(-3px); border-color: var(--brand);
+  box-shadow: 0 10px 30px -12px var(--brand); }
+.net--twitch { --brand: #9146ff; }
+.net--youtube { --brand: #ff0033; }
+.net--tiktok { --brand: #ffffff; }
+.net--x { --brand: #ffffff; }
+.net--kick { --brand: #53fc18; }
+@media (max-width: 480px) {
+  .nets { gap: 8px; }
+  .net { width: 58px; padding: 10px 2px; font-size: 11px; }
+  .net svg { width: 24px; height: 24px; }
+}
+:root[data-motion="off"] .net { transition: none; }
