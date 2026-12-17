@@ -8,5 +8,6 @@ button?.addEventListener('click', (ev) => {
   const r = button.getBoundingClientRect();
   embers?.burst(r.left + r.width / 2, r.top + r.height / 2, 60);
   ev.preventDefault();
-  setTimeout(() => { location.href = button.href; }, 450);
+  // Recharge la même page : elle s'ouvrira d'elle-même quand le site sera prêt.
+  setTimeout(() => { location.reload(); }, 450);
 });
