@@ -1,6 +1,6 @@
 /* Page « Site en maintenance » : bouton Discord et réseaux avec leurs logos officiels. */
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-.center__box { max-width: 560px; }
+.center__box { max-width: 620px; }
 .center__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .btn--discord svg { fill: currentColor; stroke: none; }
 .nets__title { margin-top: 10px; font-weight: 700; }
@@ -18,9 +18,10 @@
 .net--tiktok { --brand: #ffffff; }
 .net--x { --brand: #ffffff; }
 .net--kick { --brand: #53fc18; }
+.net--instagram { --brand: #ff0069; }
 @media (max-width: 480px) {
-  .nets { gap: 8px; }
-  .net { width: 58px; padding: 10px 2px; font-size: 11px; }
+  .nets { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; }
+  .net { width: 84px; padding: 10px 2px; font-size: 12px; }
   .net svg { width: 24px; height: 24px; }
 }
 :root[data-motion="off"] .net { transition: none; }
