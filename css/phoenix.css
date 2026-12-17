@@ -1,0 +1,89 @@
+/* L'accueil autour du logo de la chaîne : le logo seul, lumineux, sur un halo de fond. */
+.hero { position: relative; padding: 64px 0 40px; z-index: 1; overflow: hidden; }
+.hero__sun {
+  position: absolute; left: 50%; top: 46%; width: 1100px; height: 1100px;
+  translate: -78% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(var(--glow) / 0.22), transparent 62%);
+  animation: breathe 7s ease-in-out infinite;
+}
+.hero__inner { display: grid; grid-template-columns: minmax(240px, 430px) 1fr;
+  align-items: center; gap: 56px; }
+
+/* Le logo seul (il a déjà son cercle) : toujours allumé, en pleine qualité */
+.emblem {
+  position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1;
+  padding: 0; cursor: pointer; background: none; border: 0; border-radius: 50%;
+}
+.emblem__logo {
+  width: 88%; position: relative; z-index: 1;
+  filter: drop-shadow(0 0 26px rgb(var(--glow) / 0.65));
+  animation: hover-float 6s ease-in-out infinite;
+  transition: scale 0.45s var(--ease-spring), filter 0.45s;
+}
+.emblem:hover .emblem__logo { scale: 1.05;
+  filter: drop-shadow(0 0 40px rgb(var(--glow) / 0.95)); }
+.emblem:active .emblem__logo { scale: 0.96; }
+
+/* Clic : petit sursaut. Cinq clics : la lueur du logo s'embrase (jamais assombri). */
+.emblem.is-ruffled .emblem__logo { animation: hover-float 6s ease-in-out infinite,
+  bump 0.5s var(--ease-spring); }
+.emblem.is-reborn .emblem__logo { animation: rebirth 2.6s var(--ease-out) both; }
+
+/* Titre qui s'embrase lettre par lettre à l'ouverture (rien au survol) */
+.eyebrow { color: var(--f2); font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.22em; font-size: 13px; margin-bottom: 12px; }
+.title { font-size: clamp(42px, 8vw, 92px); font-weight: 900; letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--f1); text-shadow: 0 0 22px rgb(var(--glow) / 0.65), 0 0 60px rgb(var(--glow)
+  / 0.35); }
+.title .l { display: inline-block; animation: ignite 0.9s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 55ms + 150ms); }
+.lead { color: var(--muted); font-size: 18px; max-width: 560px; margin-top: 18px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+.hero__tip { margin-top: 18px; font-size: 13px; color: var(--muted); opacity: 0.7; }
+
+/* Bandes tribales : motif de flammes fixe, aux couleurs du feu choisi. */
+.band {
+  height: 34px; position: relative; z-index: 1; opacity: 0.7;
+  background: linear-gradient(90deg, transparent, var(--f4) 12%, var(--f3) 35%, var(--f2) 50%,
+    var(--f3) 65%, var(--f4) 88%, transparent);
+  -webkit-mask: url(/assets/tribal-band.svg) center 0 / 120px 34px repeat-x;
+  mask: url(/assets/tribal-band.svg) center 0 / 120px 34px repeat-x;
+}
+.band--reverse { transform: scaleY(-1); }
+.band--thin { height: 20px; opacity: 0.45; -webkit-mask-size: 70px 20px; mask-size: 70px 20px; }
+
+/* Braise du statut du live */
+.live-card__ember svg { animation: smoulder 3.2s ease-in-out infinite;
+  transform-origin: 50% 90%; }
+.live-card.is-live .live-card__ember svg { fill: #ff3b3b; opacity: 1;
+  animation-duration: 0.8s; }
+
+/* Pages courtes : le logo toujours allumé, le portail Discord */
+.lit-logo { width: 180px; filter: drop-shadow(0 0 26px rgb(var(--glow) / 0.75));
+  animation: hover-float 6s ease-in-out infinite; }
+.portal { width: 180px; filter: drop-shadow(0 0 26px rgb(var(--glow) / 0.75));
+  animation: hover-float 6s ease-in-out infinite; }
+
+@keyframes hover-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes bump { 0% { scale: 1; } 35% { scale: 1.09; rotate: -3deg; } 100% { scale: 1; } }
+@keyframes breathe { 0%, 100% { opacity: 0.7; scale: 1; } 50% { opacity: 1; scale: 1.06; } }
+@keyframes ignite {
+  0% { opacity: 0; transform: translateY(28px) scale(0.6); filter: blur(10px);
+    color: var(--f4); }
+  60% { opacity: 1; color: var(--f2); filter: blur(0); }
+  100% { opacity: 1; transform: none; color: var(--f1); }
+}
+@keyframes smoulder { 0%, 100% { transform: scale(0.92); opacity: 0.55; }
+  50% { transform: scale(1.06); opacity: 0.95; } }
+@keyframes smoulder-logo { 0%, 100% { box-shadow: 0 0 20px rgb(var(--glow) / 0.15); }
+  50% { box-shadow: 0 0 40px rgb(var(--glow) / 0.45); } }
+/* Embrasement : le logo reste entier et lumineux, seule sa lueur s'intensifie. */
+@keyframes rebirth {
+  0%, 100% { filter: drop-shadow(0 0 26px rgb(var(--glow) / 0.65)); transform: none; }
+  30% { filter: drop-shadow(0 0 50px rgb(var(--glow))) drop-shadow(0 0 90px rgb(var(--glow)
+    / 0.7)); transform: scale(1.1); }
+  55% { filter: drop-shadow(0 0 40px rgb(var(--glow) / 0.9)); transform: scale(1.02); }
+  75% { filter: drop-shadow(0 0 60px rgb(var(--glow))) drop-shadow(0 0 110px rgb(var(--glow)
+    / 0.8)); transform: scale(1.08); }
+}
